@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+.venv/
+feedback.json
+feedback.md
+.env
+.env.*
+*.sqlite*
+*.db
+*.db-*
+output/
+*.pem
+*.key
+.data/

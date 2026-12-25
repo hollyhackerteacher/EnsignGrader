@@ -1,0 +1,22 @@
+[Unit]
+Description=Ensign Writing Helper web app
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=ensignhelper
+WorkingDirectory=/opt/ensignwritinghelper
+EnvironmentFile=/etc/ensignwritinghelper.env
+Environment=HELPER_HOST=127.0.0.1
+Environment=HELPER_PORT=8083
+ExecStart=/usr/bin/python3 -m ensign_writing_helper.web
+Restart=on-failure
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

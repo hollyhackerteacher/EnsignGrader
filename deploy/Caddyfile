@@ -1,0 +1,9 @@
+ensigngrader.fireboltservices.com {
+    redir /writing-helper /writing-helper/ 308
+    handle_path /writing-helper/* {
+        reverse_proxy 127.0.0.1:8083
+    }
+    handle {
+        reverse_proxy 127.0.0.1:8082
+    }
+}

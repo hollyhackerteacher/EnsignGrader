@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Ensign Writing Helper</title><link rel="stylesheet" href="style.css"><script src="app.js" defer></script></head>
+<body>
+  <header><div class="brand">Ensign<span>WritingHelper</span></div><div class="header-actions"><span class="header-note">Ponder assignment writing coach</span><form action="logout" method="post"><button class="sign-out" type="submit">Sign out</button></form></div></header>
+  <main>
+    <section class="intro"><p class="eyebrow">WRITE · REFLECT · REVISE</p><h1>Make your reflection <em>more specific.</em></h1><p>Paste a draft and get ideas for strengthening your own writing. This tool offers coaching, not a grade or a prediction of your professor's decision.</p></section>
+    <p class="session-note">Your session signs out after 15 minutes without activity. You will see a warning two minutes beforehand.</p><div id="session-warning" class="session-warning" role="alert" hidden><strong>Your session will end soon.</strong> You have been inactive for almost 15 minutes. <button id="stay-signed-in" type="button">Keep me signed in</button></div>
+    <section class="workspace">
+      <div class="card"><span class="step">01 / YOUR DRAFT</span><h2>Choose your week</h2><label for="week">Course assignment</label><select id="week"><option value="">Select a week</option></select><details class="prompt"><summary>Read the assignment prompt</summary><div id="assignment-prompt"></div></details><label for="draft">Your draft response</label><textarea id="draft" placeholder="Paste your own draft here…" maxlength="30000"></textarea><p class="hint">Write from your own experience. The weekly questions are starting points; there is no set word minimum.</p><button id="coach"><span id="spinner" class="spinner" hidden></span><span id="button-label">Get revision ideas</span></button><p id="status" role="status"></p></div>
+      <div class="card feedback" id="feedback"><span class="step">02 / REVISION IDEAS</span><h2>Ideas to consider</h2><div id="empty">Your coaching feedback will appear here. You decide which changes fit your actual experience.</div><div id="result" hidden><section><h3>What is working</h3><p id="what-works"></p></section><section><h3>What to strengthen</h3><div id="priorities"></div></section><section><h3>A possible technical direction</h3><p id="technical-example"></p><p class="hint">This is an illustration to adapt only if it is true of your experience. Do not copy it as your own.</p></section><section><h3>A question for your reflection</h3><p id="reflection-question"></p></section></div></div>
+    </section><p class="privacy">Your draft is sent to the course's private AI model to generate feedback. This site does not save drafts or coaching responses. AI suggestions can be mistaken; use your judgment and follow your instructor's directions.</p>
+  </main>
+</body></html>

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in · EnsignGrader</title>
+  <link rel="stylesheet" href="/login.css">
+</head>
+<body>
+  <main class="login-card">
+    <div class="brand">✦ EnsignGrader</div>
+    <p class="eyebrow">INSTRUCTOR ACCESS</p>
+    <h1>Sign in to grade.</h1>
+    <p class="intro">Your course prompts, rubric, and grading workspace are available after sign-in.</p>
+    <p class="intro">The two instructor accounts each have one active session. Sessions end after 30 minutes of inactivity.</p>
+    {{ERROR}}
+    <form method="post" action="/login">
+      <label for="username">Username</label>
+      <input id="username" name="username" autocomplete="username" required autofocus>
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" autocomplete="current-password" required>
+      <button type="submit">Sign in <span aria-hidden="true">→</span></button>
+    </form>
+  </main>
+</body>
+</html>

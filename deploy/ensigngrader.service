@@ -1,0 +1,25 @@
+[Unit]
+Description=EnsignGrader web app
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=ensigngrader
+WorkingDirectory=/opt/ensigngrader
+StateDirectory=ensigngrader
+StateDirectoryMode=0700
+UMask=0077
+EnvironmentFile=/etc/ensigngrader.env
+Environment=GRADER_HOST=127.0.0.1
+Environment=GRADER_PORT=8082
+ExecStart=/usr/bin/python3 -m ensign_grader.web
+Restart=on-failure
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/ensigngrader
+ProtectHome=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

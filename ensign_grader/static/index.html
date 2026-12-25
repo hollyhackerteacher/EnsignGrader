@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EnsignGrader</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/video/static/batch-status.css">
+  <link rel="stylesheet" href="/ponder-review.css">
+  <script src="/video/static/student-picker.js" defer></script>
+  <script src="/video/static/batch-status.js" defer></script>
+  <script src="/session.js" defer></script>
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header><div class="brand">✦ EnsignGrader</div><nav class="grader-tabs" aria-label="Ensign graders">
+    <a href="/" aria-current="page">Ponder Grader</a>
+    <a href="/video/">Video Grader</a>
+    <a href="/video/students">Students</a>
+  </nav><div class="header-actions"><span id="account-name">Instructor workspace</span><form method="post" action="/logout"><button type="submit" class="secondary sign-out">Sign out</button></form></div></header>
+  <main>
+    <div class="intro" data-ponder-home><p class="eyebrow">WRITTEN ASSIGNMENTS</p><h1>Thoughtful feedback,<br><em>ready for your review.</em></h1><p>Choose the assignment, paste or upload a submission, and review the model’s draft before sharing a grade.</p></div>
+    <p class="session-note" data-ponder-home>Your session ends after 30 minutes without activity. A warning appears two minutes beforehand.</p><div id="session-warning" class="session-warning" role="alert" hidden><strong>Your session will end soon.</strong> Copy any unsaved work before signing in again. <button id="stay-signed-in" type="button">Keep me signed in</button></div>
+    <div id="model-status" data-ponder-home class="model-status checking" role="status" aria-live="polite"><span id="model-status-dot" class="status-dot" aria-hidden="true"></span><div><strong id="model-status-title">Checking grading model…</strong><p id="model-status-detail">Checking the connection from the VPS to Ollama on the AIPC.</p></div><button id="check-model" type="button" class="secondary">Check again</button></div>
+    <details class="card ponder-batch" data-ponder-home id="ponder-batch-panel">
+      <summary>Grade a Canvas batch</summary>
+      <form id="ponder-batch-form">
+        <label for="ponder-batch-week">Course week or assignment</label>
+        <select id="ponder-batch-week" required><option value="">Choose an assignment</option></select>
+        <label for="ponder-batch-file">Canvas submissions ZIP</label>
+        <input id="ponder-batch-file" type="file" accept=".zip,application/zip" required>
+        <p class="hint">Choose a Canvas Download Submissions ZIP up to 50 MB. The grader reads HTML, TXT, DOCX, and PDFs, using OCR when a PDF page has no useful text layer. For the design assignment, open the original document to check visuals, appendix images, and the page limit before finalizing.</p>
+        <button id="ponder-batch-start" type="submit">Start batch</button>
+      </form>
+      <label for="ponder-batch-existing">Saved batches</label>
+      <select id="ponder-batch-existing"><option value="">Choose a batch</option></select>
+      <p id="ponder-batch-status" role="status" class="hint"></p>
+      <p id="ponder-batch-action-status" role="status" class="hint"></p>
+      <div class="table-scroll">
+        <table id="ponder-batch-table" hidden>
+          <thead><tr><th scope="col">Student</th><th scope="col">Status</th><th scope="col">Score</th><th scope="col">Actions</th></tr></thead>
+          <tbody id="ponder-batch-rows"></tbody>
+        </table>
+      </div>
+    </details>
+    <section class="card assignment" data-ponder-home><div class="step">01 · ASSIGNMENT</div><h2>Student-facing prompt</h2><label for="week">Course week or assignment</label><select id="week"><option value="">Choose an assignment</option></select><label for="assignment-prompt">Prompt students received</label><textarea id="assignment-prompt" rows="6" readonly placeholder="Choose an assignment to see its prompt."></textarea><p class="hint">The selected prompt is included in the grading request.</p></section>
+    <div class="grid" data-ponder-home>
+      <section class="card" id="submission-card"><div class="step">02 · SUBMISSION</div><h2>Student work</h2><label id="submission-label" for="submission">Paste the submission from Canvas</label><textarea id="submission" rows="12" placeholder="Paste the student's response here…"></textarea><div id="design-upload" hidden><label for="document">Or upload the student's PDF or Word (.docx) document</label><input id="document" type="file" accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document"><p class="hint">Maximum 10 MB. Inspect the visual and page layout in the original document before finalizing.</p></div><p class="hint" data-ponder-home>Student text is sent to the Ollama server configured by your administrator.</p><details id="ponder-review-prompt" hidden><summary>Assignment prompt</summary><p id="ponder-review-prompt-text"></p></details></section>
+      <section class="card"><div class="step">03 · RUBRIC</div><h2 id="rubric-heading">Grading rubric · 40 points</h2><p class="hint">The rubric follows the selected assignment. Recommendations use whole points; rating values show the top of each band.</p><div id="rubric-summary"></div><details><summary>Student assignment instructions</summary><p id="student-instructions"></p></details></section>
+    </div>
+    <section class="access" data-ponder-home><button id="grade" disabled><span id="grade-spinner" class="spinner" aria-hidden="true" hidden></span><span id="grade-label">Generate draft feedback →</span></button></section>
+    <div id="grade-progress" class="grade-progress" role="status" aria-live="polite" hidden><span class="spinner" aria-hidden="true"></span><div><strong>Grading in progress</strong><p id="grade-progress-detail">Waiting for the model response…</p></div><span id="grade-elapsed" class="elapsed">0:00</span></div>
+    <div id="grade-error" class="grade-error" role="alert" hidden><strong id="grade-error-title">Grading error</strong><p id="grade-error-detail"></p></div>
+    <p id="status" role="status" aria-live="polite"></p>
+    <section id="ponder-review-page" hidden>
+      <a id="ponder-back-to-batch" href="/">Back to batch</a>
+      <div class="ponder-review-header">
+        <div>
+          <p class="hint" id="ponder-review-assignment"></p>
+          <h1 id="ponder-review-name">Review submission</h1>
+        </div>
+        <div class="batch-actions">
+          <span id="ponder-review-state"></span>
+          <button id="ponder-review-canvas" type="button" class="secondary" hidden></button>
+        </div>
+      </div>
+      <p id="ponder-review-notice" role="status" class="hint"></p>
+      <div id="ponder-review-columns" hidden></div>
+    </section>
+    <dialog id="ponder-feedback-dialog" aria-labelledby="ponder-feedback-title">
+      <form method="dialog">
+        <h2 id="ponder-feedback-title">Copy feedback</h2>
+        <p class="hint">Press Ctrl+C or Command+C to copy the selected feedback.</p>
+        <textarea id="ponder-feedback-text" rows="7" aria-label="Saved feedback" readonly></textarea>
+        <button class="secondary">Close</button>
+      </form>
+    </dialog>
+    <section id="result" class="card result" hidden>
+      <div class="step">04 · REVIEW</div>
+      <div class="result-head"><h2><span id="result-grade-label">Recommended grade</span> <small id="primary-model"></small></h2><button id="download" class="secondary">Download JSON</button></div>
+      <p id="result-week" class="hint"></p><p id="score" class="score"></p><h3>Why this grade</h3><p id="summary"></p><div id="criteria"></div>
+      <section id="judgment-panel" class="judgment-panel" hidden><h3>Where to use your judgment</h3><p class="hint">These excerpts come from the submitted text. Check the surrounding passage and the original document before changing a score.</p><div id="judgment-calls"></div></section>
+      <div class="student-copy"><div class="result-head"><h3>Feedback for the student</h3><button id="copy-feedback" class="secondary">Copy feedback</button></div><label for="student-feedback" class="hint">Review or edit this paragraph before pasting it into Canvas. The AI disclosure is included.</label><textarea id="student-feedback" rows="7"></textarea><p id="copy-status" role="status" aria-live="polite"></p></div>
+      <div class="deep-review" id="deep-review-panel"><h3>Go deeper with Qwen 3.5 27B</h3><p class="hint">Run a second opinion on this submission. It may take a few minutes. Only your original draft is saved; running this does not add a grade to class trends.</p><button id="deepen" type="button" class="secondary"><span id="deep-spinner" class="spinner" aria-hidden="true" hidden></span><span id="deep-label">Run deeper review</span></button><span id="deep-elapsed" class="elapsed" hidden></span><p id="deep-status" role="status" aria-live="polite"></p><div id="deep-error" class="grade-error" role="alert" hidden><strong>Deeper review failed</strong><p id="deep-error-detail"></p></div><div id="deep-result" hidden><h4>Qwen second opinion</h4><p id="deep-score" class="score"></p><p id="deep-summary"></p><div id="deep-criteria"></div><h4>Suggested student feedback</h4><p id="deep-feedback"></p><button id="use-deep" type="button">Use Qwen suggestions in my decision</button><p class="hint">This replaces the editable scores and student feedback below. You can still change them before finalizing.</p></div></div>
+      <div class="teacher-review"><h3>Your grading decision</h3><p class="hint">Enter the whole-point scores you actually gave, and adjust ratings if needed. Changing a rating fills its Canvas reference score; you can still edit the points. A short note about any change, ideally with a specific example, helps guide later recommendations for this week. This guides prompts; it does not retrain model weights.</p><div id="review-areas"></div><p id="final-score" class="score"></p><label for="final-total">Final total</label><input id="final-total" type="number" min="0" max="40" step="1"><p id="score-mismatch" class="hint"></p><label for="review-note">Why did you change the score? (optional)</label><textarea id="review-note" rows="3" placeholder="For example: The virtualization connection named a benefit but did not explain workload separation or resource allocation."></textarea><div id="review-student"><label>Student <select data-student-select><option value="">Choose a student</option></select></label><div data-student-new hidden><label>Full name <input data-student-name maxlength="120"></label><label>Student ID (optional) <input data-student-identifier maxlength="80"></label></div></div><button id="save-review">Finalize grade &amp; prepare next</button><p id="review-status" role="status" aria-live="polite"></p></div><p class="hint">Review every score and comment before recording or sharing this grade.</p>
+    </section>
+    <section class="card trends" data-ponder-home><div class="step">05 · CLASS TRENDS</div><h2>Recent Ponder grading patterns</h2><p class="hint">Summarize Ponder scores saved by this signed-in instructor account during the last 24 hours. The design assignment uses a different rubric and is excluded. Instructor-confirmed ratings are used where available; other scores remain model recommendations.</p><button id="summarize">Summarize last 24 hours</button><p id="trends-status" role="status" aria-live="polite"></p><div class="finalized-log"><h3>Grades you finalized in the last 24 hours</h3><p class="hint">This confirms scores recorded in EnsignGrader when you clicked Finalize. Posting the score in Canvas is a separate step. Times use your device’s local time.</p><p id="finalized-status" role="status" aria-live="polite">Loading finalized grades…</p><div class="table-scroll"><table id="finalized-table" hidden><thead><tr><th scope="col">Finalized</th><th scope="col">Assignment</th><th scope="col">Final score</th></tr></thead><tbody id="finalized-rows"></tbody></table></div></div><div id="trends-result" hidden><p id="trends-count" class="score"></p><div id="trends-areas"></div><h3>Score ranges</h3><div id="trends-ranges"></div><h3>For your review</h3><p id="trends-summary"></p><div class="result-head"><h3>General feedback for Canvas</h3><button id="copy-trends" class="secondary">Copy announcement</button></div><textarea id="trends-feedback" rows="14"></textarea><p id="trends-copy-status" role="status" aria-live="polite"></p></div></section>
+  </main>
+</body>
+</html>

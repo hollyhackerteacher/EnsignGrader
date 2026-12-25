@@ -1,0 +1,48 @@
+{
+  "assignment": "Ponder Assignments",
+  "instructions": "Students should describe a key insight: something new they understand, a change in thinking, or something important they realized. Their response should include a specific personal experience and explain how a spiritual principle connects to the weekly technical concept. Weekly questions are starting points, not a checklist; students are not required to answer every question and may use their own spiritual resources. There is no exact length requirement. Look for thoughtful detail and application rather than generic statements. Clear, organized writing matters, but perfect grammar is not the grading focus. Score only what the student actually wrote; do not invent experiences, insights, or missing requirements.",
+  "grading_note": "Apply the distinctions between rating levels. A statement such as 'security rules and faith both keep us safe' is an attempted but weak spiritual-technical connection, not a complete absence of connection. Merely naming a platform or broad benefit is weak; look for an accurate technical mechanism or a specific technical learning process appropriate to the week's actual prompt. Weeks that name a technology call for its mechanism. A reflective week with no required technology can earn a strong Connection score through a concrete class-related practice, its observation or result, and a developed spiritual link. A student's role or vague habit alone is not a detailed personal example; a specific ongoing practice with action, observation, and reflection can be one without a single dramatic incident. Repeating the same faith-and-effort idea is not depth by itself. Distinct ethical, spiritual, and practical insights with applications do show depth. Assess each criterion independently; a remaining technical gap should not automatically lower Life Experience or Depth. Reserve Unsatisfactory for a criterion that is absent. Feedback should cite a short exact student phrase when useful and give a concrete course-relevant way to deepen an underdeveloped connection. There is no word minimum. Responses shorter than about 400 words often lack room for depth, but score the actual reflection and explanation rather than length; longer writing helps only when it adds substance.",
+  "scoring_guide": {
+    "Life Experience Reflection": "0: no personal reflection. 1-3: role or general habit only. 4-6: some personal context and reflection, but no specific action or observed learning. 7-8: a specific incident or ongoing practice with action and insight. 9-10: detailed personal practice or incident, observation, and deep insight. Cap at 6 only when the student gives no specific practice or incident beyond a role or vague habit.",
+    "Connection Between Spiritual and Technical Concepts": "0: no attempted connection. 1-4: generic faith-and-effort analogy or named platform without a technical action or process. 5-7: partial technical detail with a vague spiritual link. 8-11: accurate class mechanism or learning process linked to a spiritual principle but limited development. 12-15: specific technical mechanism or learning workflow, concrete application, and strong spiritual link. Where the prompt names a technology, its mechanism matters; where it does not, a concrete class-related technical workflow can earn high credit. Cap at 4 only when no technical action or process is explained.",
+    "Depth of Exploration": "0: no exploration. 1-4: repeats a generic thought with little application. 5-7: some new insight but shallow development. 8-11: several developed points with application. 12-15: comprehensive, thoughtful exploration of distinct ideas and gospel application. Assess spiritual and personal depth independently of Connection's technical precision. Repeating faith-plus-effort without a distinct insight or concrete application caps this area at 4."
+  },
+  "criteria": [
+    {
+      "name": "Life Experience Reflection",
+      "description": "Personal example, reflection, and insight into the assignment topic.",
+      "max_points": 10,
+      "ratings": [
+        {"name": "Excellent", "points": 10, "description": "Provides a detailed personal example that demonstrates deep, thoughtful reflection and insight into the assignment topic."},
+        {"name": "Proficient", "points": 8.4, "description": "Provides a clear personal example with some reflection and understanding of the topic."},
+        {"name": "Satisfactory", "points": 7.4, "description": "Provides a personal example but lacks depth in reflection and insight."},
+        {"name": "Needs Improvement", "points": 4.4, "description": "Fails to provide a personal example with minimal reflection."},
+        {"name": "Unsatisfactory", "points": 0, "description": "Fails to provide a personal example or reflection."}
+      ]
+    },
+    {
+      "name": "Connection Between Spiritual and Technical Concepts",
+      "description": "Connection between the spiritual prompt and the technical skill, including a key insight.",
+      "max_points": 15,
+      "ratings": [
+        {"name": "Excellent", "points": 15, "description": "Clearly and effectively draws a strong connection between the spiritual prompt and the technical skill, demonstrating a comprehensive understanding."},
+        {"name": "Proficient", "points": 12.6, "description": "Draws a clear connection between the spiritual prompt and the technical skill with good understanding."},
+        {"name": "Satisfactory", "points": 11.1, "description": "Draws a connection but lacks clarity or depth in understanding the relationship."},
+        {"name": "Needs Improvement", "points": 6.6, "description": "Attempts to draw a connection but it is weak or unclear."},
+        {"name": "Unsatisfactory", "points": 0, "description": "Fails to draw a connection between the spiritual prompt and technical skill."}
+      ]
+    },
+    {
+      "name": "Depth of Exploration",
+      "description": "Thoughtful exploration of the weekly topic and application of gospel principles.",
+      "max_points": 15,
+      "ratings": [
+        {"name": "Excellent", "points": 15, "description": "Provides a comprehensive and thoughtful exploration of weekly topics, thoroughly applying gospel principles."},
+        {"name": "Proficient", "points": 12.6, "description": "Provides a thoughtful exploration of weekly topics, adequately applying gospel principles."},
+        {"name": "Satisfactory", "points": 11.1, "description": "Provides a basic exploration of weekly topics with minimal application of gospel principles."},
+        {"name": "Needs Improvement", "points": 6.6, "description": "Provides a limited exploration of weekly topics with very minimal application of gospel principles."},
+        {"name": "Unsatisfactory", "points": 0, "description": "Fails to provide a thoughtful exploration or application of gospel principles."}
+      ]
+    }
+  ]
+}
